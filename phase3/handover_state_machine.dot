@@ -1,0 +1,12 @@
+digraph handover {
+    graph [rankdir=LR, bgcolor=white, pad=0.2];
+    node [shape=box, style="rounded,filled", fillcolor="#eaf4f7", color="#28778b", fontname="DejaVu Sans"];
+    edge [fontname="DejaVu Sans", fontsize=10, color="#34515b"];
+    start [shape=point, label="", width=0.12];
+    connected [label="Associated with AP i\nInitially AP1"];
+    disconnected [label="Disconnected\nWait for a newly heard beacon"];
+    start -> connected;
+    connected -> connected [label="Current AP below T and fresh AP j at least H dB stronger\nAssociate with AP j"];
+    connected -> disconnected [label="No beacon from AP i for 3.5 × BI"];
+    disconnected -> connected [label="Receive beacon from AP k\nAssociate with AP k"];
+}
