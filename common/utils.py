@@ -45,12 +45,19 @@ def ppdu_duration_us(b_bytes: int, r_mbps: float) -> float:
     return 20.0 + 4.0 * num_symbols
 
 
+def ofdm_ack_rate_mbps(data_rate_mbps: float) -> float:
+    """INET's mandatory 802.11a response rate for a received data frame."""
+    return max(rate for rate in (6, 12, 24) if rate <= data_rate_mbps)
+
+
 def confidence_interval(data: List[float], confidence: float = 0.95) -> Tuple[float, float, float]:
     """Calculate mean and half-width confidence interval (mean, ci_low, ci_high)."""
     a = np.array(data, dtype=float)
     n = len(a)
+    if n == 0:
+        return math.nan, math.nan, math.nan
     m = np.mean(a)
-    if n <= 1:
+    if n == 1:
         return float(m), float(m), float(m)
     se = stats.sem(a)
     h = se * stats.t.ppf((1 + confidence) / 2.0, n - 1)
